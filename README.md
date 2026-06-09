@@ -1,115 +1,98 @@
-[Chicago Business Licenses](https://apify.com/clawdeus/chicago-business-licenses?fpr=data)
+[Chicago Business Licenses](https://apify.com/fortuitous_pirate/chicago-business-licenses?fpr=data)
 
-# Chicago Business Licenses Scraper
+# Chicago Business License Scraper
 
-This Apify actor extracts business license data from Chicago's Open Data Portal, providing comprehensive information about business licenses, permits, and regulatory compliance.
+## Overview
+
+Scrapes business license data from the City of Chicago's Socrata SODA API. Supports filters (License Type, License Status).
 
 ## Features
 
-- Extracts data from Chicago's official Socrata API (data.cityofchicago.org)
-- Supports flexible filtering by license type, business name, location, and status
-- Includes detailed business information, licensing history, and geographic data
-- Returns structured data with comprehensive business details
-- Rate-limited to be respectful to the city's API
-
-## Data Extracted
-
-Each business license record includes:
-
-- **Business Information**: Legal name, DBA name, account/license numbers
-- **License Details**: Type, description, code, status, start/expiration dates
-- **Location Data**: Full address, ward, precinct, community area, neighborhood
-- **Geographic Data**: Latitude/longitude coordinates
-- **Administrative Info**: Application dates, payment info, approval status
-- **Metadata**: Unique identifiers and scrape timestamp
-
-## Input Parameters
-
-- **License Type**: Filter by license description (e.g., "Restaurant", "Retail Food")
-- **Business Name**: Search for specific business names (partial matching)
-- **Ward**: Filter by Chicago ward number (1-50)
-- **Community Area**: Filter by community area name (e.g., "Loop", "Lincoln Park")
-- **Neighborhood**: Filter by neighborhood name
-- **ZIP Code**: Filter by ZIP code
-- **License Status**: Filter by status (ISSUED, EXPIRED, CANCELLED, etc.)
-- **Active Only**: Show only currently active licenses
-- **Max Items**: Limit the number of records returned (default: 1000, max: 50000)
+- Search by keywords to find specific results
+- Filter results by category or type
+- Export data in JSON, CSV, or Excel formats
+- Control output volume with configurable result limits
 
 ## Use Cases
 
-- **Compliance Monitoring**: Track licensing status for businesses
-- **Market Research**: Analyze business density and types by location
-- **Competition Analysis**: Identify competitors in specific areas
-- **Due Diligence**: Verify business licensing before partnerships
-- **Regulatory Analysis**: Study licensing patterns and compliance rates
-- **Economic Development**: Understand business distribution across the city
+- **Track** - Track state and local government data and permits
+- **Monitor** - Monitor regulatory filings and public records
+- **Build** - Build databases for civic tech and transparency projects
+- **Aggregate** - Aggregate local government data for community research
 
-## Data Source
+## Input Parameters
 
-This actor uses Chicago's official Open Data API:
+| Parameter | Type | Description | Default |
+| --- | --- | --- | --- |
+| `maxItems` | integer | Maximum number of records to return | `1000` |
+| `businessName` | string | Search by business name (legal name or DBA). Supports partial matches. |  |
+| `licenseType` | string | Filter by license description (e.g., 'Limited Business License', 'Retail Food') |  |
+| `licenseStatus` | string | Filter by license status code: AAI (Active), AAC (Active - Conditional), REV ... |  |
+| `ward` | string | Filter by Chicago ward number (1-50) |  |
+| `issuedAfter` | string | Only include licenses issued after this date (YYYY-MM-DD format) |  |
 
-- **Source**: City of Chicago Data Portal
-- **Dataset**: Business Licenses (ID: r5kz-chrr)
-- **Update Frequency**: Daily
-- **API**: Socrata SODA API
+## Output Example
 
-## Geographic Filtering
-
-The actor supports multiple geographic filters:
-
-- **Ward**: Chicago's 50 political districts
-- **Community Area**: 77 designated areas for planning and statistics
-- **Neighborhood**: Local neighborhood names
-- **Police District**: Law enforcement jurisdictions
-- **ZIP Code**: Postal code areas
-
-## Rate Limits
-
-The actor includes built-in rate limiting (100ms between requests) to ensure respectful API usage.
-
-## Output Format
-
-Data is returned in JSON format with the following structure:
+Each result contains structured data like this:
 
 ```
 {
-  "id": "12345",
-  "licenseId": "67890",
-  "accountNumber": "11111",
-  "siteNumber": "1",
-  "legalName": "EXAMPLE BUSINESS INC",
-  "doingBusinessAsName": "Example Store",
-  "address": "123 Main St",
-  "city": "CHICAGO",
-  "state": "IL",
-  "zipCode": "60601",
-  "ward": 42,
-  "precinct": 1,
-  "communityArea": 32,
-  "communityAreaName": "LOOP",
-  "neighborhood": "Loop",
-  "licenseCode": 1234,
-  "licenseDescription": "Retail Food Establishment",
-  "businessActivity": "CONVENIENCE STORE",
-  "licenseNumber": "1234567",
-  "licenseStartDate": "2024-01-01T00:00:00.000",
-  "licenseExpirationDate": "2024-12-31T00:00:00.000",
-  "licenseStatus": "ISSUED",
-  "latitude": 41.8781,
-  "longitude": -87.6298,
-  "scrapedAt": "2024-01-16T10:30:45.123Z"
+  "title": "Sample Government - State/Local Result",
+  "agency": "Department of Commerce",
+  "date": "2025-01-15",
+  "description": "Detailed description of the item...",
+  "location": "San Francisco, CA",
+  "documentUrl": "https://example.com/item/12345",
+  "url": "https://example.com/item/12345"
 }
 ```
 
-## Legal and Ethical Use
+## Pricing
 
-This data is publicly available through Chicago's Open Data Portal. Users should:
+This actor uses pay-per-result pricing:
 
-- Verify data accuracy before making business decisions
-- Respect the original data licensing terms
-- Use responsibly and ethically
-- Not overload the city's servers
+- **$0.001** per result
+- **$1.00** per 1,000 results
 
-## Support
+No monthly fees. You only pay for what you scrape. [Apify Free plan](https://apify.com/pricing) includes $5/month in platform credits.
 
-For issues or questions about this actor, please contact the developer or check the Apify marketplace for updates.
+## How to Run
+
+### Apify Console
+
+1. Go to the [Chicago Business License Scraper](https://apify.com/fortuitous_pirate/chicago-business-licenses) actor page
+2. Configure your input parameters
+3. Click **Start** and wait for the results
+4. Download data in JSON, CSV, or Excel format
+
+### API
+
+```
+curl -X POST "https://api.apify.com/v2/acts/fortuitous_pirate~chicago-business-licenses/runs?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"maxItems": 10}'
+```
+
+### Python SDK
+
+```
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_API_TOKEN")
+run = client.actor("fortuitous_pirate/chicago-business-licenses").call(
+    run_input={"maxItems": 10}
+)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+## Integration
+
+Connect Chicago Business License Scraper with your existing tools and workflows:
+
+- **API access** - Programmatic access via [Apify API](https://docs.apify.com/api/v2)
+- **Webhooks** - Get notified when scraping completes
+- **Scheduling** - Set up recurring runs on any schedule
+- **Zapier / Make** - Connect with 5,000+ apps via [Apify integrations](https://apify.com/integrations)
+- **Python / Node.js SDKs** - Native client libraries for easy integration
